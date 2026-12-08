@@ -1,0 +1,41 @@
+{
+  "leftColumn": [
+    {
+      "href": "#",
+      "imgSrc": "https://picsum.photos/640/480?2",
+      "imgAlt": "Secondary Feature 1",
+      "title": "Welcome home.",
+      "description": "tiles are real."
+    },
+    {
+      "href": "#",
+      "imgSrc": "https://picsum.photos/200/300?3",
+      "imgAlt": "Secondary Feature 2",
+      "title": "Oh...",
+      "description": "Oh..."
+    }
+  ],
+  "mainColumn": {
+    "href": "#",
+    "imgSrc": "tmx.jpg",
+    "imgAlt": "Main Feature",
+    "title": "Welcome to Mokus!",
+    "description": "We are here!"
+  },
+  "rightColumn": [
+    {
+      "href": "#",
+      "imgSrc": "https://picsum.photos/640/480?1",
+      "imgAlt": "Secondary Feature 3",
+      "title": "Hello.",
+      "description": "some styles are ripped from old sites."
+    },
+    {
+      "href": "/market.html",
+      "imgSrc": "market-banner.png",
+      "imgAlt": "All Apps",
+      "title": "Mokus Market",
+      "description": "We got your helf of apps here!"
+    }
+  ]
+}

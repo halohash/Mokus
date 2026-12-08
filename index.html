@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mokus</title>
+<link rel=stylesheet href=style.css id=main>
+<link rel=stylesheet href=bg.css id=bg>
+<style>
+#MetroHero {
+    display: flex;
+    gap: 4px;
+    max-width: 85%;
+    font-family: system-ui, Arial, Sans-Serif;
+}
+  .MainColumn {
+    flex: 1;
+  }
+  .SideColumn {
+    width: 235px;
+  }
+  #MetroHero a {
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<header mbar>
+<mbar-logo></mbar-logo>
+<a open>Home</a>
+<a href=market.html>Market</a>
+
+
+</header>
+<header mainsite>
+    <h1>
+        <a logo href="#" title=Mokus></a>
+    </h1>
+        <form SearchArea action=https://duckduckgo.com>
+            <input type="text" name=q placeholder="DuckDuckGo">
+            <input type="button" title="Search">
+        </form>
+</header>
+<center>
+<div id="title"><h1>Welcome!</h1></div>
+<noscript>PLEASE ENABLE JAVASCRIPT.</noscript>
+<div id="MetroHero"></div>
+</center>
+<script src="homepage.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+body:lang(ja), h1:lang(ja), h2:lang(ja), h3:lang(ja), h4:lang(ja), h5:lang(ja)
+{
+    font-family: Meiryo !important; /* Japan needs this to avoid alignment issues with mixed character sets */
+}
+
+#wm-ipp-base {
+    display: block !important; 
+    direction: ltr !important; 
+    height: 1px !important;
+}
+
+body
+{
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #848589;
+    font-family: system-ui, Arial, Sans-Serif;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    word-wrap: break-word;
+}
+
+#MetroHero .RegularHeroTile
+{
+    display: block;
+    height: 176px;
+    width: 235px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+#MetroHero .RegularHeroTile IMG
+{
+    height: 132px;
+    width: 235px;
+}
+
+#MetroHero .MainHeroTile
+{
+    display: block;
+    height: 356px;
+    margin-top: 4px;
+    overflow: hidden;    
+}
+#MetroHero .MainHeroTile IMG
+{
+    width: 100%;
+    height: 356px;
+    border: none;
+}
+
+#MetroHero .MainHeroTile .TextModule
+{
+    margin-top: -44px;
+    -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=85)";
+	filter: alpha(opacity=85);
+    opacity: 0.85;    
+}
+
+#MetroHero .MainHeroTile:hover .TextModule, #MetroHero .RegularHeroTile:hover .TextModule
+{
+    background-color:#77bb44;   
+}
+
+#MetroHero .TextModule
+{
+    background-color:#000;
+    display: block;
+    padding: 0px 4px;
+    margin: 0px;
+    height: 44px; 
+    white-space: nowrap;
+}
+#MetroHero .TextModule H2
+{
+    font: bold 14px system-ui, Arial, Sans-Serif;
+    margin: 0px;
+    padding-top: 8px;
+    line-height: 1;
+    overflow:hidden; 
+    height:16px;
+    color: #fff;
+    text-transform:uppercase;
+    
+    
+}
+#MetroHero .TextModule P
+{
+    font: normal 11px system-ui, Arial, Sans-Serif; 
+    margin: 0px; 
+    overflow:hidden;
+    height:14px;
+    text-transform:uppercase; 
+    color: #fff;
+}
+
+body div#BodyHeader div#ShellNavigationBar div.SearchArea input.WatermarkColor
+{
+    color: #2B9646;
+}
+
+#ShellScopeDropDown
+{
+    border: 1px #77bb44 solid;
+    width:188px;
+    padding: 0px;
+    background-color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.95);
+}
+    
+#ShellScopeDropDown img
+{
+    float:left;
+    left:-6px;
+    position:relative;
+    width:11px;
+}
+    
+#ShellScopeDropDown ul
+{
+    float:left;
+    list-style-type: none;
+    margin: 0;
+}
+
+#ShellScopeDropDown #ShellAutocompleteCategories 
+{
+    padding: 12px 10px 12px 10px;
+    font: bold 11px/15px 'Segoe UI';
+    border-right: 1px #e5e5e5 solid;
+    text-align:right;
+}
+    
+#ShellScopeDropDown #ShellAutocompleteText
+{
+    padding: 12px 10px 12px 0px;
+      
+}
+
+#ShellScopeDropDown #ShellAutocompleteText li
+{
+    font: 12px/15px 'Segoe UI';
+    color: #848589;
+    overflow: hidden;
+    white-space: nowrap;
+    word-wrap: normal;  
+    text-overflow: ellipsis;
+} 
+    
+#ShellScopeDropDown #ShellAutocompleteText .ShellFocusedAutocompleteText
+{
+    font: 12px/15px 'Segoe UI';
+    color: #77bb44;
+}
+    
+#ShellScopeDropDown ul li
+{
+    margin: 5px 0px;
+    clear: none;
+    float: none;
+}
+    
+#ShellScopeDropDown .ui-menu-item a {
+    line-height: normal;
+    padding: 0px;
+    text-decoration: none;
+    font: bold 11px/15px 'Segoe UI';
+    color: #333132;
+}
+
+#ShellScopeDropDown .ui-menu-item a:hover {
+    color: #2b9646;
+}
+    
+#ShellScopeDropDown #ui-active-menuitem
+{
+    color: #2b9646;
+    margin: 0;
+}
+
+/*** SL Video Player ***/
+/* Player Area */
+#VideoPlayer
+{
+    margin-top: 20px;
+    margin-bottom: 20px;
+    width: 955px;
+    height:350px;
+    overflow: hidden;
+    position:relative;
+}
+
+#VideoPlayer div#SilverlightWrapper
+{
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#000), to(#333));
+    background-position: left top;
+    background-repeat:no-repeat;
+    width: 100%;
+    height:100%;
+}
+
+#VideoPlayer div#VideoPlayerWrapper
+{
+    background-color: #1F1F1F;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#000000', endColorstr='#333333');
+    background: -webkit-gradient(linear, left top, left bottom, from(#000), to(#333));
+    background: -moz-linear-gradient(top, #000, #333);
+    width: 100%;
+    height:100%;
+}
+
+#PlayerWrapper
+{
+    width: 613px; 
+    height: 346px; 
+    display: inline-block;
+    float: left;
+    margin-left: 4px; margin-top: 4px;
+}
+
+/* Related Videos */
+#VideoDescriptionWrapper
+{
+    margin-left: 15px;
+    margin-right: 15px;
+    float: left;
+    height: 340px;
+    width: 308px;
+}
+
+#VideoDescriptionWrapper.loading
+{
+    position: absolute;
+    top: -1000px;
+    left: -1000px;
+}
+
+#VideoDescriptionWrapper .videoDetails
+{
+    height: 100%;
+    position: relative;
+}
+
+#VideoDescriptionWrapper .videoTitle
+{
+    font-family: 'Segoe UI', Arial, Sans-Serif;
+    color: #FEFEFE;
+    font-size: 20px;
+    line-height: 120%;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+#VideoDescriptionWrapper .videoDescription
+{
+    font-family: 'Segoe UI', Arial, Sans-Serif;
+    color: #FEFEFE;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#VideoDescriptionWrapper .videoLink
+{
+    margin-right: 5px;
+}
+
+#VideoDescriptionWrapper .videoLink a
+{
+    padding-right: 0px;
+}
+
+#VideoDescriptionWrapper .relatedBlockContainer
+{
+    position: absolute;
+    bottom: 0px;
+    color: #E0E0E0;
+}
+
+#VideoDescriptionWrapper .relatedBlockContainer .header
+{
+    font-family: 'Segoe UI', Arial, Sans-Serif;
+}
+
+#VideoDescriptionWrapper .relatedBlockContainer .lastchild
+{
+    margin-right: 0px;
+}
+
+#VideoDescriptionWrapper .relatedBlock
+{
+    position: relative;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    float: left;
+    width: 145px;
+    overflow: hidden;
+    margin-right: 15px;
+}
+
+#VideoDescriptionWrapper .relatedBlockVideo
+{
+    border: #333 2px solid;
+    width: 140px;
+    height: 110px;
+    overflow: hidden;
+    margin-bottom: 5px;
+    position: relative;
+}
+
+#VideoDescriptionWrapper .relatedBlockVideo img
+{
+    width: 140px;
+    height: 110px;
+}
+
+#VideoDescriptionWrapper .relatedBlockText
+{
+    font-size: 12px;
+}
+
+#VideoDescriptionWrapper .selected
+{
+    border: solid 2px #77BB44;
+}
+
+.TextModule {
+    text-align: left;
+}
+
+header[mainsite] {
+    padding: 46px 10px 5px 10px;
+    border-bottom: 3px solid #92C83E;
+    background: #f0fff0;
+    overflow: hidden
+}
+
+header[mainsite]>h1 {
+    float: left;
+    margin-top: 7px
+}
+
+header[mainsite]>h1>a[logo] {
+    display: block;
+    width: 166px;
+    height: 0px;
+    padding-top: 49px;
+    overflow: hidden;
+    background: url('logo.png') 0 0 no-repeat
+}
+
+header[mainsite]>form[SearchArea]
+{
+    display: block;
+    float: right;
+    margin-top: 7px;
+    margin-bottom: 8px;
+}
+
+header[mainsite]>form[SearchArea]>input[type=button]
+{
+    border: 0px;
+    margin: 0px;
+    height: 25px;
+    width: 25px;
+    padding: 0px;
+    background-image: url(glass.png);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    float: left;
+    min-width: 0;
+    background-color: #2CA243;
+}
+
+header[mainsite]>form[SearchArea]>input[type=text]
+{
+    margin: 0px;
+    width: 160px;
+    float: left;
+    color: #333132;
+    font-size: 12px;
+    font-family: 'Segoe UI', Arial, Sans-Serif;
+    height: 25px;
+    line-height: 25px;
+    border: 0px;
+    padding: 0px;
+    padding-left: 5px;
+}
+
+header[mbar] {
+    display: flex;
+    gap: 7px; /* Adjust this value to control spacing */
+    padding: 0 0 0 10; /* Optional: adds space at the far left and right edges */
+    white-space: nowrap; 
+    overflow-x: auto;    
+    overflow-y: hidden;
+    font: 13px/27px Arial,sans-serif;
+    background-color: #2d2d2d;
+    background-image: none;
+    background-position: 0 -138px;
+    background-repeat: repeat-x;
+    border-bottom: 1px solid #000;
+    font-size: 24px;
+    height: 29px !important;
+    opacity: 1;
+    position: absolute;
+    max-width: 100vw;
+    width: 100vw;
+    z-index: 990;
+    right: 0;
+}
+
+header[mbar]>a {
+    font: 13px/27px Arial,sans-serif;
+    white-space: nowrap;
+    list-style: none;
+    line-height: 27px;
+    font-family: arial,sans-serif;
+    cursor: pointer;
+    display: inline;
+    text-decoration: none;
+    color: #ccc!important;
+}
+
+header[mbar]>a[open], header[mbar]>a:hover {
+    font-weight: bold;
+    color: white;
+    border-bottom: 3px solid #92C83E;
+}
+
+header[mbar]>mbar-logo {
+    padding: 0 5px 0 5px;
+    width: 29px;
+    height: 29px;
+    background: url(icon-navbar.png);
+    background-size: 29px 29px;
+    background-repeat: no-repeat;
+}
+
+
+/* market */
+header[market] {
+    padding: 46px 10px 5px 10px;
+    border-bottom: 3px solid #ff0000;
+    background: #fff0f0;
+    overflow: hidden
+}
+
+header[market]>h1 {
+    float: left;
+    margin-top: 7px
+}
+
+header[market]>h1>a[logo] {
+    display: block;
+    width: 166px;
+    height: 0px;
+    padding-top: 49px;
+    overflow: hidden;
+    background: url('logo-market.png') 0 0 no-repeat
+}
+
+header[market]>form[SearchArea]
+{
+    display: none;
+}
+
