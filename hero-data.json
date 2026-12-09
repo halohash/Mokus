@@ -2,17 +2,17 @@
   "leftColumn": [
     {
       "href": "#",
-      "imgSrc": "https://picsum.photos/640/480?2",
-      "imgAlt": "Secondary Feature 1",
-      "title": "Welcome home.",
-      "description": "tiles are real."
+      "imgSrc": "/staticrips/Retention-BDE-466x264-v2.JPG",
+      "imgAlt": "Renew Now",
+      "title": "Renew Now",
+      "description": "Don't Lose Gold – Renew Now for $5/Month"
     },
     {
       "href": "#",
-      "imgSrc": "https://picsum.photos/200/300?3",
-      "imgAlt": "Secondary Feature 2",
-      "title": "Oh...",
-      "description": "Oh..."
+      "imgSrc": "/staticrips/slot-Welcome-Controller-231x130-v1.JPG",
+      "imgAlt": "Get Started with Mokus",
+      "title": "Get Started with Mokus",
+      "description": "Get Started with Mokus"
     }
   ],
   "mainColumn": {
@@ -25,9 +25,9 @@
   "rightColumn": [
     {
       "href": "#",
-      "imgSrc": "https://picsum.photos/640/480?1",
-      "imgAlt": "Secondary Feature 3",
-      "title": "Hello.",
+      "imgSrc": "/staticrips/slot-TWC-01-174x130.JPG",
+      "imgAlt": "TWC TV",
+      "title": "TWC TV",
       "description": "some styles are ripped from old sites."
     },
     {
