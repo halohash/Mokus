@@ -467,3 +467,28 @@ header[market]>form[SearchArea]
     display: none;
 }
 
+#MetroHero[mainsite] {
+    background: url(spinner.svg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100px 100px;
+}
+
+#MetroHero[mainsite] {
+    display: flex;
+    gap: 4px;
+    max-width: 1095.60px;
+    width: 1095.59px;
+    height:  359.97px;
+    font-family: system-ui, Arial, Sans-Serif;
+}
+
+  .MainColumn {
+    flex: 1;
+  }
+  .SideColumn {
+    width: 235px;
+  }
+  #MetroHero[mainsite] a {
+    text-decoration: none;
+  }
