@@ -467,7 +467,7 @@ header[market]>form[SearchArea]
     display: none;
 }
 
-#MetroHero.mainsite {
+#MetroHero.mainsite, #MetroHero.mainsite>img {
     background: url(spinner.svg);
     background-repeat: no-repeat;
     background-position: center center;

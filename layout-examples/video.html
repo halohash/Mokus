@@ -1,0 +1,54 @@
+<link rel=stylesheet href=style.css id=main>
+<div id="VideoPlayer">
+  <div id="VideoPlayerWrapper">
+    
+    <!-- Left Column: Video Player -->
+    <div id="PlayerWrapper">
+      <div id="SilverlightWrapper">
+
+      </div>
+    </div>
+
+    <!-- Right Column: Video Details & Related Videos -->
+    <div id="VideoDescriptionWrapper">
+      <div class="videoDetails">
+        
+        <h2 class="videoTitle">Sample Video Title</h2>
+        
+        <p class="videoDescription">
+          This is a brief description of the video content being played on the left.
+        </p>
+        
+        <div class="videoLink">
+          <a href="#">Watch Full Episode &raquo;</a>
+        </div>
+
+        <!-- Bottom Section: Related Videos -->
+        <div class="relatedBlockContainer">
+          <div class="header">Related Videos</div>
+          
+          <!-- First Related Video (Selected state) -->
+          <div class="relatedBlock">
+            <div class="relatedBlockVideo selected">
+              <img src="/logo.jpg" alt="Related Video 1" />
+            </div>
+            <div class="relatedBlockText">First Related Video</div>
+          </div>
+
+          <!-- Second Related Video (Last child removes right margin) -->
+          <div class="relatedBlock lastchild">
+            <div class="relatedBlockVideo">
+              <img src="thumbnail2.jpg" alt="Related Video 2" />
+            </div>
+            <div class="relatedBlockText">Second Related Video</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Clears the floated left/right columns -->
+    <div style="clear: both;"></div>
+
+  </div>
+</div>
