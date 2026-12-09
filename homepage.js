@@ -5,9 +5,9 @@ async function populateMetroHero(jsonUrl) {
     const data = await response.json();
 
     const container = document.getElementById('MetroHero');
-    container.innerHTML = ''; // Clear existing content
+    container.innerHTML = ''; 
 
-    // Helper to build individual tiles
+    
     const createTile = (item, tileClass) => {
       const link = document.createElement('a');
       link.href = item.href || '#';
@@ -31,12 +31,12 @@ async function populateMetroHero(jsonUrl) {
       return link;
     };
 
-    // Helper to build columns
+    
     const createColumn = (columnClass, items, tileClass) => {
       const col = document.createElement('div');
       col.className = columnClass;
       
-      // Normalize single item (mainColumn) or array (sideColumns)
+      
       const itemList = Array.isArray(items) ? items : [items];
       itemList.forEach(item => {
         col.appendChild(createTile(item, tileClass));
@@ -45,7 +45,7 @@ async function populateMetroHero(jsonUrl) {
       return col;
     };
 
-    // Assemble the layout
+    
     container.append(
       createColumn('SideColumn', data.leftColumn, 'RegularHeroTile'),
       createColumn('MainColumn', data.mainColumn, 'MainHeroTile'),
@@ -57,7 +57,7 @@ async function populateMetroHero(jsonUrl) {
   }
 }
 
-// Run when the DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  populateMetroHero('hero-data.json');
+
+window.addEventListener('load', () => {
+  setTimeout(populateMetroHero, 1502, 'hero-data.json');
 });

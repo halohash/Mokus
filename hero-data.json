@@ -18,7 +18,7 @@
   "mainColumn": {
     "href": "#",
     "imgSrc": "tmx.jpg",
-    "imgAlt": "Main Feature",
+    "imgAlt": "Welcome!",
     "title": "Welcome to Mokus!",
     "description": "We are here!"
   },
@@ -33,9 +33,9 @@
     {
       "href": "/market.html",
       "imgSrc": "market-banner.png",
-      "imgAlt": "All Apps",
+      "imgAlt": "Mokus Market",
       "title": "Mokus Market",
-      "description": "We got your helf of apps here!"
+      "description": "We got your favorite classic apps here!"
     }
   ]
 }
