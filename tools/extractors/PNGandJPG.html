@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal PNG & JPG File Extractor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { width: 100%; max-width: 960px; }
+    h1 { margin: 0 0 0.5rem 0; font-size: 1.75rem; }
+    p.subtitle { color: var(--muted); margin: 0 0 1.5rem 0; }
+    
+    .drop-zone {
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent);
+      background: #1e293b99;
+    }
+    .drop-zone input { display: none; }
+    
+    .status {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      border-radius: 8px;
+      background: var(--surface);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .img-wrap {
+      height: 180px;
+      background: repeating-conic-gradient(#0f172a 0% 25%, #172033 0% 50%) 50% / 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .card-body {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .meta { color: var(--muted); display: flex; justify-content: space-between; }
+    .btn {
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>PNG & JPG Binary Extractor</h1>
+  <p class="subtitle">Drop any file (.exe, .pdf, .docx, .bin, archives, etc.) to carve out embedded PNG and JPEG images.</p>
+
+  <div class="drop-zone" id="dropZone">
+    <p style="font-size: 1.1rem; margin: 0 0 0.5rem 0;"><strong>Click to select a file</strong> or drag and drop it here</p>
+    <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">100% client-side processing — your files never leave your device</p>
+    <input type="file" id="fileInput">
+  </div>
+
+  <div class="status" id="statusBar">
+    <span id="statusText">Scanning...</span>
+  </div>
+
+  <div class="grid" id="resultsGrid"></div>
+</div>
+
+<script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const statusBar = document.getElementById('statusBar');
+  const statusText = document.getElementById('statusText');
+  const resultsGrid = document.getElementById('resultsGrid');
+
+  let activeUrls = [];
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) processFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) processFile(e.target.files[0]);
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  function matchBytes(data, offset, signature) {
+    if (offset + signature.length > data.length) return false;
+    for (let i = 0; i < signature.length; i++) {
+      if (data[offset + i] !== signature[i]) return false;
+    }
+    return true;
+  }
+
+  async function processFile(file) {
+    
+    activeUrls.forEach(url => URL.revokeObjectURL(url));
+    activeUrls = [];
+    resultsGrid.innerHTML = '';
+
+    statusBar.style.display = 'flex';
+    statusText.textContent = `Reading "${file.name}" (${formatBytes(file.size)})...`;
+
+    
+    await new Promise(r => setTimeout(r, 30));
+
+    const buffer = await file.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    const extracted = [];
+
+    
+    const PNG_HEADER = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+    const PNG_FOOTER = [0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82];
+    const JPG_HEADER = [0xFF, 0xD8, 0xFF];
+    const JPG_FOOTER = [0xFF, 0xD9];
+
+    let i = 0;
+    while (i < bytes.length) {
+      
+      if (matchBytes(bytes, i, PNG_HEADER)) {
+        let end = -1;
+        for (let j = i + 8; j <= bytes.length - 8; j++) {
+          if (matchBytes(bytes, j, PNG_FOOTER)) {
+            end = j + 8;
+            break;
+          }
+        }
+        if (end !== -1) {
+          extracted.push({ type: 'png', mime: 'image/png', blob: new Blob([bytes.subarray(i, end)], { type: 'image/png' }) });
+          i = end;
+          continue;
+        }
+      }
+
+      
+      if (matchBytes(bytes, i, JPG_HEADER)) {
+        let end = -1;
+        
+        for (let j = i + 4; j <= bytes.length - 2; j++) {
+          if (matchBytes(bytes, j, JPG_FOOTER)) {
+            end = j + 2;
+            
+            if (end - i > 100) break;
+          }
+        }
+        if (end !== -1 && (end - i) > 100) {
+          extracted.push({ type: 'jpg', mime: 'image/jpeg', blob: new Blob([bytes.subarray(i, end)], { type: 'image/jpeg' }) });
+          i = end;
+          continue;
+        }
+      }
+      i++;
+    }
+
+    if (extracted.length === 0) {
+      statusText.textContent = `No uncompressed PNG or JPG signatures found in "${file.name}".`;
+      return;
+    }
+
+    statusText.textContent = `Found ${extracted.length} image(s) in "${file.name}". Rendering valid images...`;
+
+    let validCount = 0;
+    extracted.forEach((item, idx) => {
+      const url = URL.createObjectURL(item.blob);
+      activeUrls.push(url);
+
+      const img = new Image();
+      img.onload = () => {
+        validCount++;
+        statusText.textContent = `Extracted ${validCount} valid image(s) from "${file.name}".`;
+
+        const fileName = `${file.name.replace(/\.[^/.]+$/, "")}_img_${validCount}.${item.type}`;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="img-wrap"><img src="${url}" alt="${fileName}"></div>
+          <div class="card-body">
+            <div class="meta">
+              <span>${item.type.toUpperCase()} (${img.naturalWidth}×${img.naturalHeight})</span>
+              <span>${formatBytes(item.blob.size)}</span>
+            </div>
+            <a class="btn" href="${url}" download="${fileName}">Download</a>
+          </div>
+        `;
+        resultsGrid.appendChild(card);
+      };
+      
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    });
+  }
+</script>
+</body>
+</html>
