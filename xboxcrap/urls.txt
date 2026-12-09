@@ -1,0 +1,5 @@
+http://epix.xbox.com/epix/en-US/homepage.xml
+http://epix.xbox.com/beta/preview_green/epix/en-US/homepage.xml
+http://epix.xbox.com/beta/takehome_green/epix/en-US/homepage.xml
+http://epix-preview.xbox.com/epix/en-US/homepage.xml
+http://epix-preview.xbox.com/beta/preview_green/epix/en-US/homepage.xml
