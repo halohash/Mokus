@@ -474,7 +474,7 @@ header[market]>form[SearchArea]
     background-size: 100px 100px;
 }
 
-#MetroHero[mainsite] {
+#MetroHero.mainsite {
     display: flex;
     gap: 4px;
     max-width: 1095.60px;
@@ -489,6 +489,6 @@ header[market]>form[SearchArea]
   .SideColumn {
     width: 235px;
   }
-  #MetroHero[mainsite] a {
+  #MetroHero.mainsite a {
     text-decoration: none;
   }
