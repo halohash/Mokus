@@ -1,11 +1,11 @@
 {
   "leftColumn": [
     {
-      "href": "#",
-      "imgSrc": "/staticrips/Retention-BDE-466x264-v2.JPG",
-      "imgAlt": "Renew Now",
-      "title": "Renew Now",
-      "description": "Don't Lose Gold – Renew Now for $5/Month"
+      "href": "https://github.com/halohash/Mokus",
+      "imgSrc": "/staticrips/Beta_Help.JPG",
+      "imgAlt": "Beta_Help.JPG",
+      "title": "Mokus Source Code",
+      "description": "it's on GitHub."
     },
     {
       "href": "#",
