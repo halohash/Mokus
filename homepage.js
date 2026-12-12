@@ -16,6 +16,8 @@ const createTile = (item = {}, tileClass = '') => {
   if (item.nxe) link.classList.add('nxe');
   if (item.hideDesc || !item.description) link.classList.add('nodesc');
   if (item.noText || (!item.description && !item.title)) link.classList.add('noText');
+  if ((item.nxeLight && item.nxe) || (!item.description && !item.title)) link.classList.add('noText');
+  
 
   if (item.imgSrc) {
     const img = document.createElement('img');

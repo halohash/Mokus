@@ -5,7 +5,8 @@
       "imgSrc": "/staticrips/Beta_Help.JPG",
       "imgAlt": "Beta_Help.JPG",
       "title": "Mokus Source Code",
-      "description": "it's on GitHub."
+      "description": "it's on GitHub.",
+      "nxe":true
     },
     {
       "href": "#",

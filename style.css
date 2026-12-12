@@ -121,6 +121,9 @@ body
 #MetroHero .RegularHeroTile.nxe .TextModule P, #MetroHero .RegularHeroTile.nxe .TextModule H2 {
   color:#000;
 }
+#MetroHero .RegularHeroTile.nxe.nxeLightText .TextModule P, #MetroHero .RegularHeroTile.nxe.nxeLightText .TextModule H2 {
+  color:#fff;
+}
 
 
 
