@@ -33,6 +33,7 @@ body
 
 #MetroHero .RegularHeroTile IMG
 {
+	display: block;
     height: 132px;
     width: 235px;
 }
