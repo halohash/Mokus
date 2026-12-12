@@ -24,18 +24,14 @@
   },
   "rightColumn": [
     {
-      "href": "#",
+      "href": "https://timewarnercable.com",
       "imgSrc": "/staticrips/slot-TWC-01-174x130.JPG",
-      "imgAlt": "TWC TV",
-      "title": "TWC TV",
-      "description": "some styles are ripped from old sites."
+      "imgAlt": "TWC TV"
     },
     {
       "href": "/market.html",
       "imgSrc": "market-banner.png",
-      "imgAlt": "Mokus Market",
-      "title": "Mokus Market",
-      "description": "We got your favorite classic apps here!"
+      "imgAlt": "Mokus Market"
     }
   ]
 }

@@ -8,28 +8,37 @@ async function populateMetroHero(jsonUrl) {
     container.innerHTML = ''; 
 
     
-    const createTile = (item, tileClass) => {
-      const link = document.createElement('a');
-      link.href = item.href || '#';
-      link.className = tileClass;
+const createTile = (item = {}, tileClass = '') => {
+  const link = document.createElement('a');
+  link.href = item.href || '#';
 
-      const img = document.createElement('img');
-      img.src = item.imgSrc;
-      img.alt = item.imgAlt || '';
+  if (tileClass) link.classList.add(...tileClass.split(' '));
+  if (item.nxe) link.classList.add('nxe');
+  if (item.hideDesc || !item.description) link.classList.add('nodesc');
+  if (item.noText || (!item.description && !item.title)) link.classList.add('noText');
 
-      const textModule = document.createElement('div');
-      textModule.className = 'TextModule';
+  if (item.imgSrc) {
+    const img = document.createElement('img');
+    img.src = item.imgSrc;
+    img.alt = item.imgAlt || '';
+    link.append(img);
+  }
 
-      const h2 = document.createElement('h2');
-      h2.textContent = item.title;
+  const textModule = document.createElement('div');
+  textModule.className = 'TextModule';
 
-      const p = document.createElement('p');
-      p.textContent = item.description;
+  const h2 = document.createElement('h2');
+  h2.textContent = item.title || '';
 
-      textModule.append(h2, p);
-      link.append(img, textModule);
-      return link;
-    };
+  const p = document.createElement('p');
+  p.textContent = item.description || '';
+
+  textModule.append(h2, p);
+  link.append(textModule);
+  
+  return link;
+};
+
 
     
     const createColumn = (columnClass, items, tileClass) => {
